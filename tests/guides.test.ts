@@ -89,6 +89,13 @@ const guidePages = [
       'href="/gold-to-usd/"',
       'href="/silver-to-usd/"',
       'href="/how-it-works/"',
+      'Hypothetical reverse weight-conversion example—not a price quote',
+      '100 grams ÷ 31.1034768 = approximately 3.21507 troy ounces',
+      'reverse of converting troy ounces into grams',
+      'Hypothetical 100-gram reference-value example—not current market data or an offer',
+      '100 ÷ 31.1034768 × $2,400 = approximately $7,716.18',
+      'not necessarily what a dealer will pay or charge',
+      'premiums, spreads, condition, purity, and other costs',
     ],
   },
 ] as const;
