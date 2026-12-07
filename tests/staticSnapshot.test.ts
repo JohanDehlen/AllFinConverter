@@ -178,6 +178,32 @@ describe('Static snapshot metadata and expiry', () => {
     assert.ok(groups.every((group) => group.pairs.length > 0));
   });
 
+  it('includes the homepage editorial examples, conversion guidance, and existing guide links', () => {
+    const homepage = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
+
+    assert.match(homepage, /<section class="homepage-editorial" aria-labelledby="conversion-guidance-heading">/);
+    assert.match(homepage, /<h2 id="conversion-guidance-heading" class="homepage-editorial-heading">Using AllFinConverter<\/h2>/);
+
+    for (const heading of ['Travel', 'International payments', 'Bitcoin', 'Precious metals']) {
+      assert.match(homepage, new RegExp(`<h4>${heading}<\\/h4>`));
+    }
+
+    assert.match(
+      homepage,
+      /An indicative or reference rate describes the value relationship used to calculate the result\./
+    );
+    assert.match(homepage, /class="homepage-asset-guidance"/);
+    assert.match(homepage, /Choosing what to convert/);
+
+    for (const [destination, label] of [
+      ['/guides/currency-exchange-rates/', 'reference and bank exchange-rate differences'],
+      ['/guides/bitcoin-prices-across-exchanges/', 'why Bitcoin prices differ between exchanges'],
+      ['/guides/troy-ounce-vs-gram/', 'how troy ounces and grams are related'],
+    ]) {
+      assert.match(homepage, new RegExp(`<a href="${destination}">${label}<\\/a>`));
+    }
+  });
+
   it('uses the absolute branded social image and descriptive alternative text by default', () => {
     const layout = readFileSync(new URL('../src/layouts/BaseLayout.astro', import.meta.url), 'utf8');
 
