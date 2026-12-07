@@ -106,6 +106,45 @@ describe('How it works methodology content', () => {
   });
 });
 
+describe('About page publisher and editorial standards', () => {
+  const about = readFileSync(new URL('../src/pages/about.astro', import.meta.url), 'utf8');
+
+  it('describes the publisher, its purpose, resources, and conversion limitations', () => {
+    assert.match(
+      about,
+      /AllFinConverter is an online conversion resource covering traditional currencies, cryptocurrencies and precious metals\./
+    );
+    assert.match(about, /make financial conversions easier to understand and use/);
+    assert.match(about, /conversion tools, reference information and practical guides/);
+    assert.match(
+      about,
+      /indicative reference values and may differ from prices offered by banks, brokers, exchanges and other service providers/
+    );
+    assert.match(
+      about,
+      /does not provide investment advice, execute transactions, hold funds or operate cryptocurrency wallets/
+    );
+  });
+
+  it('covers the editorial standards for accuracy, sources, corrections, independence, and financial limits', () => {
+    const editorialStandardsStart = about.indexOf('<h2 class="info-section-title">Editorial Standards</h2>');
+
+    assert.notEqual(editorialStandardsStart, -1);
+    const editorialStandards = about.slice(editorialStandardsStart);
+    assert.match(editorialStandards, /<strong>Accuracy and Clarity:<\/strong>/);
+    assert.match(editorialStandards, /check content carefully/i);
+    assert.match(editorialStandards, /<strong>Sources and Methodology:<\/strong>/);
+    assert.match(editorialStandards, /identify the sources used for reference data and explain how conversion results are calculated/i);
+    assert.match(editorialStandards, /<strong>Updates and Corrections:<\/strong>/);
+    assert.match(editorialStandards, /When an error is identified, we aim to correct it/);
+    assert.match(editorialStandards, /href="\/contact\/"/);
+    assert.match(editorialStandards, /<strong>Independence and Transparency:<\/strong>/);
+    assert.match(editorialStandards, /do not imply an affiliation or endorsement/);
+    assert.match(editorialStandards, /<strong>Financial Limitations:<\/strong>/);
+    assert.match(editorialStandards, /not financial or investment advice/);
+  });
+});
+
 describe('Pair-page contextual guide links', () => {
   const pairPage = readFileSync(new URL('../src/pages/[pair].astro', import.meta.url), 'utf8');
 
