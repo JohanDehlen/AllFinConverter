@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdPlaceholder from '../../components/AdPlaceholder.astro';
 
 const pageTitle = 'Troy Ounce vs Gram: How Gold and Silver Prices Are Measured';
 const pageDescription =
@@ -64,6 +65,11 @@ const pageDescription =
           </p>
         </section>
       </article>
+      <AdPlaceholder
+        slotId="guide-troy-ounce-vs-gram-footer"
+        variant="banner"
+        class="ad-banner-footer"
+      />
     </div>
   </main>
 </BaseLayout>

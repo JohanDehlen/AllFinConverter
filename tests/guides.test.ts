@@ -8,6 +8,7 @@ const guidePages = [
   {
     file: 'currency-exchange-rates.astro',
     title: 'Currency Exchange Rates Explained: Reference Rates vs Bank Rates',
+    footerAdSlotId: 'guide-currency-exchange-rates-footer',
     requiredContent: [
       'What an exchange rate represents',
       'reference rate',
@@ -19,8 +20,18 @@ const guidePages = [
       'Fees may be separate',
       'How should I compare exchange offers?',
       'after its quoted rate and all charges',
+      'Is the ECB reference rate necessarily the rate I will receive from my bank or payment provider?',
+      'The ECB rate is a comparison benchmark, not a promise of the rate you will receive',
       'Hypothetical example—not a current market rate or an offer',
       'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html',
+      'Hypothetical reciprocal-rate example—not a current quote',
+      '1 ÷ 1.08 = approximately 0.9259 EUR per USD',
+      '100 USD converts to about 92.59 EUR',
+      'Hypothetical provider comparison: converting 1,000 USD to EUR',
+      '1,000 USD × 0.92 = 920 EUR',
+      '920 EUR minus 5 EUR = 915 EUR received',
+      '1,000 USD × 0.91 = 910 EUR',
+      'Provider A leaves 5 EUR more than Provider B',
       'href="/usd-to-eur/"',
       'href="/how-it-works/"',
     ],
@@ -28,6 +39,7 @@ const guidePages = [
   {
     file: 'bitcoin-prices-across-exchanges.astro',
     title: 'Why Bitcoin Prices Differ Between Exchanges',
+    footerAdSlotId: 'guide-bitcoin-prices-across-exchanges-footer',
     requiredContent: [
       'Independent markets, independent quotes',
       'liquidity',
@@ -45,6 +57,7 @@ const guidePages = [
   {
     file: 'troy-ounce-vs-gram.astro',
     title: 'Troy Ounce vs Gram: How Gold and Silver Prices Are Measured',
+    footerAdSlotId: 'guide-troy-ounce-vs-gram-footer',
     requiredContent: [
       'ordinary avoirdupois ounce',
       '31.1034768 grams',
@@ -104,6 +117,27 @@ describe('Educational guides', () => {
       for (const content of requiredContent) {
         assert.ok(article.includes(content), `${file} must include: ${content}`);
       }
+    }
+  });
+
+  it('adds exactly one configured pre-footer ad placeholder to each article', () => {
+    for (const { file, footerAdSlotId } of guidePages) {
+      const article = readFileSync(new URL(`../src/pages/guides/${file}`, import.meta.url), 'utf8');
+      const adPlaceholders = [...article.matchAll(/<AdPlaceholder\b([\s\S]*?)\/>/g)];
+
+      assert.match(
+        article,
+        /import AdPlaceholder from '\.\.\/\.\.\/components\/AdPlaceholder\.astro';/,
+        `${file} must use the shared AdPlaceholder component`
+      );
+      assert.equal(adPlaceholders.length, 1, `${file} must contain exactly one ad placeholder`);
+
+      const placeholder = adPlaceholders[0]?.[1] ?? '';
+      assert.match(placeholder, new RegExp(`slotId="${footerAdSlotId}"`));
+      assert.match(placeholder, /variant="banner"/);
+      assert.match(placeholder, /class="ad-banner-footer"/);
+      assert.match(article, /<\/article>\s*<AdPlaceholder\b/);
+      assert.match(article, /<AdPlaceholder\b[\s\S]*?\/>\s*<\/div>\s*<\/main>\s*<\/BaseLayout>/);
     }
   });
 

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdPlaceholder from '../../components/AdPlaceholder.astro';
 
 const pageTitle = 'Currency Exchange Rates Explained: Reference Rates vs Bank Rates';
 const pageDescription =
@@ -24,6 +25,9 @@ const pageDescription =
           </p>
           <p class="info-text">
             Rates can be quoted in either direction. A quote of euros per dollar is not the same written value as dollars per euro; the two are reciprocals. Always check which currency is being valued and which is being used as the unit.
+          </p>
+          <p class="info-text">
+            <strong>Hypothetical reciprocal-rate example—not a current quote:</strong> If EUR/USD is 1.08, one euro buys 1.08 US dollars. The reciprocal USD/EUR rate is 1 ÷ 1.08 = approximately 0.9259 EUR per USD. In the opposite direction, this means 100 USD converts to about 92.59 EUR (100 × 0.9259), before any provider fees or rate differences.
           </p>
         </section>
 
@@ -68,12 +72,42 @@ const pageDescription =
         </section>
 
         <section class="info-section">
+          <h2 class="info-section-title">Hypothetical provider comparison: converting 1,000 USD to EUR</h2>
+          <p class="info-text">
+            <strong>Illustrative example—not current provider offers:</strong> Compare the amount left after each provider’s stated rate and fee.
+          </p>
+          <ul class="info-list">
+            <li>
+              <strong>Provider A:</strong> 1,000 USD × 0.92 = 920 EUR. After the 5 EUR fee is deducted, 920 EUR minus 5 EUR = 915 EUR received.
+            </li>
+            <li>
+              <strong>Provider B:</strong> 1,000 USD × 0.91 = 910 EUR, with no separate fee.
+            </li>
+          </ul>
+          <p class="info-text">
+            Under these stated assumptions, Provider A leaves 5 EUR more than Provider B (915 EUR versus 910 EUR), despite its fee. Actual offers may have other terms or charges, so compare the final amount each provider says you will deliver.
+          </p>
+        </section>
+
+        <section class="info-section">
           <h2 class="info-section-title">How should I compare exchange offers?</h2>
           <p class="info-text">
             Compare the same starting amount, destination currency, direction, and timing. Then compare the amount each provider says you will receive after its quoted rate and all charges, including fees shown separately. A more favorable-looking rate alone does not guarantee a larger payout; review the provider’s final quote before confirming.
           </p>
         </section>
+
+        <section class="info-section">
+          <h2 class="info-section-title">Is the ECB reference rate necessarily the rate I will receive from my bank or payment provider?</h2>
+          <p class="info-text">
+            No. The ECB rate is a comparison benchmark, not a promise of the rate you will receive; rely on your provider’s final quote for the transaction.
+          </p>
+        </section>
       </article>
+      <AdPlaceholder
+        slotId="guide-currency-exchange-rates-footer"
+        variant="banner"
+        class="ad-banner-footer"
+      />
     </div>
   </main>
 </BaseLayout>

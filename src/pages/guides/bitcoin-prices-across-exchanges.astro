@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdPlaceholder from '../../components/AdPlaceholder.astro';
 
 const pageTitle = 'Why Bitcoin Prices Differ Between Exchanges';
 const pageDescription =
@@ -63,6 +64,11 @@ const pageDescription =
           </p>
         </section>
       </article>
+      <AdPlaceholder
+        slotId="guide-bitcoin-prices-across-exchanges-footer"
+        variant="banner"
+        class="ad-banner-footer"
+      />
     </div>
   </main>
 </BaseLayout>
